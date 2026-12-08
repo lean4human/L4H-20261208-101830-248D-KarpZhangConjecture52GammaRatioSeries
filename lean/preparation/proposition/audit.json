@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Initial zeros and final zeros are both covered. The index bound 1 ≤ k makes k - 1 the predecessor. The backward support test bounds i by N.",
+      "clause": "log-concave-sequence",
+      "conclusion": "The target applies to precisely the log-concave sequences of Definition 1.1.",
+      "definitions": "The four conjuncts express nonnegativity, nontriviality, the adjacent inequality at positive indices, and the printed zero-support disjunction.",
+      "dependencies": "The sequence conditions use the order and multiplication on the reals and subtraction on natural indices.",
+      "hypotheses": "The sequence is fixed and shared across all parameter values.",
+      "nonvacuity": "The constant sequence yₖ = 1 and the sequence supported at index zero with y₀ = 1 are admissible.",
+      "quantifiers": "Every sequence of real values indexed by the natural numbers can be supplied. The conditions quantify over each applicable index.",
+      "scope_and_credit": "Karp and Zhang, arXiv:2305.09029v3, Definition 1.1 on page 2 and Conjecture 5.2 on page 12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k = 0 the weight is Gamma(t)/Gamma(2t). Both Gamma arguments are positive at the parameters in the proposition.",
+      "clause": "gamma-ratio-weight",
+      "conclusion": "The definition gives the coefficient weight of the literal Gamma series in the paper.",
+      "definitions": "The numerator is Gamma(t + k). The denominator is Gamma(2t + k) times k!. The Cauchy sum multiplies this weight by yₖ.",
+      "dependencies": "Mathlib Real.Gamma, natural factorial and the natural-to-real cast express the printed weight.",
+      "hypotheses": "The base μ is positive and every evaluation parameter remains positive after the allowed shifts.",
+      "nonvacuity": "At t = 1 and k = 0 the weight equals 1.",
+      "quantifiers": "The weight formula applies for every k in the natural numbers and every positive evaluation parameter.",
+      "scope_and_credit": "The displayed Gamma series immediately before Conjecture 5.2 in §5, arXiv:2305.09029v3, page 12, gives this weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero sum has a single term. For a zero shift the two products agree, directly or by commutativity.",
+      "clause": "turanian",
+      "conclusion": "Summing the difference of corresponding summands gives the degree-m coefficient of the printed Turánian.",
+      "definitions": "The Cauchy coefficients of the two products are evaluated at (μ + α, μ + β) and (μ, μ + α + β) in that order.",
+      "dependencies": "Mathlib Finset.range and finite sums express each coefficient, with m - k evaluated only at k ≤ m.",
+      "hypotheses": "The Cauchy product is finite at every degree and applies to the formal powers of x.",
+      "nonvacuity": "For y supported at index zero with y₀ = 1, at μ = α = β = 1 the degree-zero coefficient is 1/90.",
+      "quantifiers": "For each degree m the summation runs over k = 0 through m inclusive, with the complementary degree m - k.",
+      "scope_and_credit": "Equation (2) on page 1 defines the sign and order of the products, and the Gamma formula on page 12 supplies their coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero shifts and degree zero are included. The base domain is the open positive real half-line.",
+      "clause": "universal-nonnegativity",
+      "conclusion": "The degree-m coefficient of the Gamma-ratio Turánian is nonnegative.",
+      "definitions": "Coefficientwise log-concavity is nonnegativity of every formal Turánian coefficient for every permitted pair of shifts.",
+      "dependencies": "The target imports Mathlib. The later complete Lean proof uses the second conjunct of TrureTuring Result.result at the pinned revision.",
+      "hypotheses": "The three parameter inequalities are μ > 0, α ≥ 0 and β ≥ 0.",
+      "nonvacuity": "Positive fractional shifts are in the quantified domain, and the admissible sequence class contains yₖ = 1.",
+      "quantifiers": "Universal quantification ranges over real μ, α and β and every natural coefficient degree.",
+      "scope_and_credit": "Karp and Zhang state the Gamma-series assertion in Conjecture 5.2 and specify the coefficientwise convention after Equation (2).",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b5e1b257eb7863e92c4cd999ddeedf2d114eddde808a6c4901fecb0eb6e6eec3",
+  "repository": "lean4human/L4H-20261208-101830-248D-KarpZhangConjecture52GammaRatioSeries",
+  "reviewer_operation": "site-review-ZoGociQOGHKAoVkFCHeat0CiPU-oS-y52rtmm01GkrI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v3 paper defines the Gamma ratio including k! just before Conjecture 5.2 and reports numerical evidence for its formal coefficient sign. Definition 1.1 fixes all four sequence hypotheses. Equation (2) imposes all nonnegative real shifts and all degrees, while Conjecture 5.2 fixes the positive base domain. The bilingual publication and the byte-matched frozen Lean file express these exact requirements. The later pinned TrureTuring proof supplies the entire Gamma assertion. The other assertion in Conjecture 5.2 uses reciprocal Pochhammer weights and has its own topic.",
+  "source_digest": "03898915adf27dd136d5e8625fa00a899e9d4f67ddb4a2f051e50ef1c1fbcfbf",
+  "target_id": "proposition"
+}

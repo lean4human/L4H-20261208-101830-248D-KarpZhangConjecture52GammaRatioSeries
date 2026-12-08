@@ -24,6 +24,30 @@
           "value": "猜想研究 Gamma 比值变换是否把任意具有区间支撑的对数凹序列变为广义 Turánian 各项系数均非负的参数化形式级数。结论涵盖任意一对非负实数移位和任意次数。"
         }
       },
+      "review": {
+        "boundary_cases": "Natural degree zero and zero shifts are included. Positive parameters keep the Gamma arguments positive at every degree. Sequences may have finite support.",
+        "correspondence": {
+          "conclusion": "Every natural-degree coefficient of the Gamma-series Turánian is nonnegative.",
+          "correspondence": "Both publication languages agree with the frozen manuscript and Lean declaration. The natural-degree finite sum is the Cauchy-product difference in Equation (2) with the literal Gamma weights.",
+          "definitions": "Definition 1.1 gives the sequence predicate. Equation (2) and the following paragraph define the formal coefficient condition. The Gamma formula in §5 determines the weights.",
+          "hypotheses": "A fixed nonnegative, nontrivial real sequence with the adjacent log-concavity inequalities and interval support. The base parameter is positive and the two real shifts are nonnegative.",
+          "reviewer": "site-review-ZoGociQOGHKAoVkFCHeat0CiPU-oS-y52rtmm01GkrI",
+          "scope": "This publication covers the full Gamma-ratio assertion. The reciprocal Pochhammer assertion has a separate frozen target using its own weight.",
+          "source_statement": "Dmitrii Karp and Yi Zhang, arXiv:2305.09029v3, §5, Conjecture 5.2, page 12, and the preceding display for the Gamma series."
+        },
+        "dependencies": "The source is arXiv:2305.09029v3, Equation (2), Definition 1.1 and Conjecture 5.2. The target uses Mathlib. The full proof uses fixed TrureTuring declarations compiled against the same target.",
+        "domains": "Sequences from the natural numbers to the reals, positive real μ, nonnegative real α and β, and every natural coefficient degree.",
+        "evidence": {
+          "audit_sha256": "56b66618b0d3e96fe7092a738d07c997d188066e94856d832a48535f6cf93745",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b5e1b257eb7863e92c4cd999ddeedf2d114eddde808a6c4901fecb0eb6e6eec3"
+        },
+        "nonvacuity": "The sequence supported at degree zero with value 1 satisfies Definition 1.1. At μ = α = β = 1 the degree-zero Turánian is 1/90.",
+        "preparer": "site-publication-72f5acb31f170671c10f3d4defe7d478fb4561be",
+        "reviewer": "site-review-ZoGociQOGHKAoVkFCHeat0CiPU-oS-y52rtmm01GkrI",
+        "source_sha256": "03898915adf27dd136d5e8625fa00a899e9d4f67ddb4a2f051e50ef1c1fbcfbf",
+        "target_digest": "733505d3d8f6a49aaab9c5e0dd3b6d4afe1381e0a6af28c0f94cdedda570eece"
+      },
       "source": {
         "authors": [
           "Dmitrii Karp",
@@ -35,7 +59,7 @@
         "revision": "72f5acb31f170671c10f3d4defe7d478fb4561be",
         "sha256": "03898915adf27dd136d5e8625fa00a899e9d4f67ddb4a2f051e50ef1c1fbcfbf"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "733505d3d8f6a49aaab9c5e0dd3b6d4afe1381e0a6af28c0f94cdedda570eece"
     }
   }
