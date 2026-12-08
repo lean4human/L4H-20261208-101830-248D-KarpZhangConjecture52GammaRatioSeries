@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The sequence $(y_k)_{k\\ge 0}$ is real, nonnegative and nonzero. It satisfies $y_k^2\\ge y_{k-1}y_{k+1}$ for each integer $k\\ge 1$, and its support is an interval of integers. Equivalently, if $y_N=0$, then either $y_{N+i}=0$ for every integer $i\\ge 0$ or $y_{N-i}=0$ for every integer $0\\le i\\le N$.",
+      "id": "log-concave-sequence",
+      "lean_fragment": "(∀ k, 0 ≤ y k) ∧\n  (∃ k, y k ≠ 0) ∧\n  (∀ k, 1 ≤ k → y (k - 1) * y (k + 1) ≤ y k ^ 2) ∧\n  (∀ N, y N = 0 → (∀ i, y (N + i) = 0) ∨ (∀ i ≤ N, y (N - i) = 0))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widehat y(\\mu;x)=\\sum_{k=0}^{\\infty}y_k\\frac{\\Gamma(\\mu+k)}{\\Gamma(2\\mu+k)\\,k!}x^k.",
+      "id": "gamma-ratio-weight",
+      "lean_fragment": "Real.Gamma (t + k) / (Real.Gamma (2 * t + k) * (k.factorial : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\widehat y(\\mu+\\alpha;x)\\widehat y(\\mu+\\beta;x)\n-\\widehat y(\\mu;x)\\widehat y(\\mu+\\alpha+\\beta;x)",
+      "id": "turanian",
+      "lean_fragment": "∑ k ∈ range (m + 1),\n    (y k * KarpZhangGammaRatio.coeff (μ + α) k *\n        (y (m - k) * KarpZhangGammaRatio.coeff (μ + β) (m - k)) -\n      y k * KarpZhangGammaRatio.coeff μ k *\n        (y (m - k) * KarpZhangGammaRatio.coeff (μ + α + β) (m - k)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every $\\mu>0$, every pair of real shifts $\\alpha,\\beta\\ge 0$, and every integer $m\\ge 0$, is the coefficient of $x^m$ in",
+      "id": "universal-nonnegativity",
+      "lean_fragment": "∀ μ α β : ℝ, 0 < μ → 0 ≤ α → 0 ≤ β →\n      ∀ m : ℕ, 0 ≤ KarpZhangGammaRatio.turanianCoeff y μ α β m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-72f5acb31f170671c10f3d4defe7d478fb4561be",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean proposition asserts the sign of each formal Turánian coefficient for every sequence of Definition 1.1, every positive base parameter and every pair of nonnegative real shifts.",
+      "credit": "Dmitrii Karp and Yi Zhang posed Conjecture 5.2 in 2023. This review uses arXiv:2305.09029v3. TrureTuring contributors supplied the later complete Lean proof at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Numerical experiments led Karp and Zhang to conjecture that a log-concave sequence gives a coefficientwise log-concave Gamma-ratio series.",
+      "statement": "Let $(y_k)_{k\\ge 0}$ be a log-concave sequence in the sense of Definition 1.1. For $\\mu>0$, define the formal series\n$$\n\\widehat y(\\mu;x)=\\sum_{k=0}^{\\infty}y_k\\frac{\\Gamma(\\mu+k)}{\\Gamma(2\\mu+k)\\,k!}x^k.\n$$\nIs this series coefficientwise log-concave in $\\mu$? That is, for every $\\mu>0$, every pair of real shifts $\\alpha,\\beta\\ge 0$, and every integer $m\\ge 0$, is the coefficient of $x^m$ in\n$$\n\\widehat y(\\mu+\\alpha;x)\\widehat y(\\mu+\\beta;x)\n-\\widehat y(\\mu;x)\\widehat y(\\mu+\\alpha+\\beta;x)\n$$\nnonnegative?",
+      "title": "Karp–Zhang Conjecture 5.2 for the Gamma-ratio series"
+    },
+    "zh": {
+      "contribution": "冻结的 Lean 命题要求每个形式 Turánian 系数非负，量词覆盖定义 1.1 的全部序列、所有正基点和任意非负实数移位。",
+      "credit": "Dmitrii Karp 和 Yi Zhang 于 2023 年提出猜想 5.2。本次审核依据 arXiv:2305.09029v3。TrureTuring 贡献者在固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 给出了完整 Lean 证明。",
+      "motivation": "Karp 和 Zhang 根据数值实验猜想，对数凹序列生成的 Gamma 比值级数关于参数逐系数对数凹。",
+      "statement": "设 $(y_k)_{k\\ge 0}$ 是定义 1.1 意义下的对数凹序列。对 $\\mu>0$，定义形式幂级数\n$$\n\\widehat y(\\mu;x)=\\sum_{k=0}^{\\infty}y_k\\frac{\\Gamma(\\mu+k)}{\\Gamma(2\\mu+k)\\,k!}x^k.\n$$\n该级数关于 $\\mu$ 是否逐系数对数凹？也就是说，对每个 $\\mu>0$、任意实数移位 $\\alpha,\\beta\\ge 0$ 及任意整数 $m\\ge 0$，\n$$\n\\widehat y(\\mu+\\alpha;x)\\widehat y(\\mu+\\beta;x)\n-\\widehat y(\\mu;x)\\widehat y(\\mu+\\alpha+\\beta;x)\n$$\n中 $x^m$ 的系数是否非负？",
+      "title": "Karp–Zhang 猜想 5.2 的 Gamma 比值级数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-101830-248D-KarpZhangConjecture52GammaRatioSeries",
+  "review_scope": {
+    "boundary_cases": "Natural degree zero and zero shifts are included. Positive parameters keep the Gamma arguments positive at every degree. Sequences may have finite support.",
+    "correspondence": {
+      "conclusion": "Every natural-degree coefficient of the Gamma-series Turánian is nonnegative.",
+      "correspondence": "Both publication languages agree with the frozen manuscript and Lean declaration. The natural-degree finite sum is the Cauchy-product difference in Equation (2) with the literal Gamma weights.",
+      "definitions": "Definition 1.1 gives the sequence predicate. Equation (2) and the following paragraph define the formal coefficient condition. The Gamma formula in §5 determines the weights.",
+      "hypotheses": "A fixed nonnegative, nontrivial real sequence with the adjacent log-concavity inequalities and interval support. The base parameter is positive and the two real shifts are nonnegative.",
+      "reviewer": "site-review-ZoGociQOGHKAoVkFCHeat0CiPU-oS-y52rtmm01GkrI",
+      "scope": "This publication covers the full Gamma-ratio assertion. The reciprocal Pochhammer assertion has a separate frozen target using its own weight.",
+      "source_statement": "Dmitrii Karp and Yi Zhang, arXiv:2305.09029v3, §5, Conjecture 5.2, page 12, and the preceding display for the Gamma series."
+    },
+    "dependencies": "The source is arXiv:2305.09029v3, Equation (2), Definition 1.1 and Conjecture 5.2. The target uses Mathlib. The full proof uses fixed TrureTuring declarations compiled against the same target.",
+    "domains": "Sequences from the natural numbers to the reals, positive real μ, nonnegative real α and β, and every natural coefficient degree.",
+    "nonvacuity": "The sequence supported at degree zero with value 1 satisfies Definition 1.1. At μ = α = β = 1 the degree-zero Turánian is 1/90.",
+    "preparer": "site-publication-72f5acb31f170671c10f3d4defe7d478fb4561be",
+    "reviewer": "site-review-ZoGociQOGHKAoVkFCHeat0CiPU-oS-y52rtmm01GkrI",
+    "source_sha256": "03898915adf27dd136d5e8625fa00a899e9d4f67ddb4a2f051e50ef1c1fbcfbf",
+    "target_digest": "733505d3d8f6a49aaab9c5e0dd3b6d4afe1381e0a6af28c0f94cdedda570eece"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dmitrii Karp",
+      "Yi Zhang"
+    ],
+    "locator": "§5, Conjecture 5.2, p. 12, the assertion for the Gamma series immediately preceding the conjecture. See also equation (2), p. 1, and Definition 1.1, p. 2.",
+    "path": "README.md",
+    "prior_credit": "Karp and Zhang posed Conjecture 5.2 and reported numerical evidence in arXiv:2305.09029v3. TrureTuring's KarpZhangConjecture.Result.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves both assertions in Lean. Its second component, supplied by KarpZhangGamma.Series.gamma_half, proves the Gamma-ratio assertion.",
+    "revision": "72f5acb31f170671c10f3d4defe7d478fb4561be",
+    "sha256": "03898915adf27dd136d5e8625fa00a899e9d4f67ddb4a2f051e50ef1c1fbcfbf"
+  },
+  "source_digest": "03898915adf27dd136d5e8625fa00a899e9d4f67ddb4a2f051e50ef1c1fbcfbf",
+  "sources": {
+    "README.md": {
+      "sha256": "03898915adf27dd136d5e8625fa00a899e9d4f67ddb4a2f051e50ef1c1fbcfbf"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- Log-concavity with interval support as in Karp and Zhang's Definition 1.1. -/\ndef KarpZhangGammaRatio.IsLogConcave (y : ℕ → ℝ) : Prop :=\n  (∀ k, 0 ≤ y k) ∧\n  (∃ k, y k ≠ 0) ∧\n  (∀ k, 1 ≤ k → y (k - 1) * y (k + 1) ≤ y k ^ 2) ∧\n  (∀ N, y N = 0 → (∀ i, y (N + i) = 0) ∨ (∀ i ≤ N, y (N - i) = 0))\n\n/-- The weight of the coefficient of degree `k` in the Gamma-ratio series. -/\nnoncomputable def KarpZhangGammaRatio.coeff (t : ℝ) (k : ℕ) : ℝ :=\n  Real.Gamma (t + k) / (Real.Gamma (2 * t + k) * (k.factorial : ℝ))\n\n/-- The degree-`m` coefficient of the generalized Turánian in equation (2). -/\nnoncomputable def KarpZhangGammaRatio.turanianCoeff\n    (y : ℕ → ℝ) (μ α β : ℝ) (m : ℕ) : ℝ :=\n  ∑ k ∈ range (m + 1),\n    (y k * KarpZhangGammaRatio.coeff (μ + α) k *\n        (y (m - k) * KarpZhangGammaRatio.coeff (μ + β) (m - k)) -\n      y k * KarpZhangGammaRatio.coeff μ k *\n        (y (m - k) * KarpZhangGammaRatio.coeff (μ + α + β) (m - k)))\n\n/-- The Gamma-ratio assertion of Karp and Zhang's Conjecture 5.2. -/\ndef wishpool_target_prop : Prop :=\n  ∀ y : ℕ → ℝ, KarpZhangGammaRatio.IsLogConcave y →\n    ∀ μ α β : ℝ, 0 < μ → 0 ≤ α → 0 ≤ β →\n      ∀ m : ℕ, 0 ≤ KarpZhangGammaRatio.turanianCoeff y μ α β m\n",
+    "state": "preparing",
+    "target_digest": "733505d3d8f6a49aaab9c5e0dd3b6d4afe1381e0a6af28c0f94cdedda570eece"
+  },
+  "target_id": "proposition"
+}
