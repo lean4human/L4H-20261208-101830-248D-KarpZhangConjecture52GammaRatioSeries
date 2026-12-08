@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-101830-248D-KarpZhangConjecture52GammaRatioSeries",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $(y_k)_{k\\ge 0}$ be a log-concave sequence in the sense of Definition 1.1. For $\\mu>0$, define the formal series\n$$\n\\widehat y(\\mu;x)=\\sum_{k=0}^{\\infty}y_k\\frac{\\Gamma(\\mu+k)}{\\Gamma(2\\mu+k)\\,k!}x^k.\n$$\nIs this series coefficientwise log-concave in $\\mu$? That is, for every $\\mu>0$, every pair of real shifts $\\alpha,\\beta\\ge 0$, and every integer $m\\ge 0$, is the coefficient of $x^m$ in\n$$\n\\widehat y(\\mu+\\alpha;x)\\widehat y(\\mu+\\beta;x)\n-\\widehat y(\\mu;x)\\widehat y(\\mu+\\alpha+\\beta;x)\n$$\nnonnegative?",
+          "title": "Karp–Zhang Conjecture 5.2 for the Gamma-ratio series",
+          "value": "The conjecture identifies a Gamma-ratio transform that takes any log-concave sequence with interval support to a parameterized formal series whose generalized Turánian has nonnegative coefficients. The coefficient inequalities give degree-by-degree control for every pair of nonnegative real shifts."
+        },
+        "zh": {
+          "statement": "设 $(y_k)_{k\\ge 0}$ 是定义 1.1 意义下的对数凹序列。对 $\\mu>0$，定义形式幂级数\n$$\n\\widehat y(\\mu;x)=\\sum_{k=0}^{\\infty}y_k\\frac{\\Gamma(\\mu+k)}{\\Gamma(2\\mu+k)\\,k!}x^k.\n$$\n该级数关于 $\\mu$ 是否逐系数对数凹？也就是说，对每个 $\\mu>0$、任意实数移位 $\\alpha,\\beta\\ge 0$ 及任意整数 $m\\ge 0$，\n$$\n\\widehat y(\\mu+\\alpha;x)\\widehat y(\\mu+\\beta;x)\n-\\widehat y(\\mu;x)\\widehat y(\\mu+\\alpha+\\beta;x)\n$$\n中 $x^m$ 的系数是否非负？",
+          "title": "Karp–Zhang 猜想 5.2 的 Gamma 比值级数",
+          "value": "猜想研究 Gamma 比值变换是否把任意具有区间支撑的对数凹序列变为广义 Turánian 各项系数均非负的参数化形式级数。结论涵盖任意一对非负实数移位和任意次数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dmitrii Karp",
+          "Yi Zhang"
+        ],
+        "locator": "§5, Conjecture 5.2, p. 12, the assertion for the Gamma series immediately preceding the conjecture. See also equation (2), p. 1, and Definition 1.1, p. 2.",
+        "path": "README.md",
+        "prior_credit": "Karp and Zhang posed Conjecture 5.2 and reported numerical evidence in arXiv:2305.09029v3. TrureTuring's KarpZhangConjecture.Result.result at 319003fd4fb142c40fd66dcc33ac1295944461b1 proves both assertions in Lean. Its second component, supplied by KarpZhangGamma.Series.gamma_half, proves the Gamma-ratio assertion.",
+        "revision": "72f5acb31f170671c10f3d4defe7d478fb4561be",
+        "sha256": "03898915adf27dd136d5e8625fa00a899e9d4f67ddb4a2f051e50ef1c1fbcfbf"
+      },
+      "state": "preparing",
+      "target_digest": "733505d3d8f6a49aaab9c5e0dd3b6d4afe1381e0a6af28c0f94cdedda570eece"
+    }
+  }
 }
